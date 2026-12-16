@@ -62,8 +62,13 @@ try {
   assert.equal(await page.locator("main [required]").count(), 6);
   assert.equal(await page.getByRole("checkbox").count(), 8);
   await page.evaluate(() => document.fonts.ready);
+  // Chromium applies the new width's media queries on the next frame, so measure after it.
+  const resize = async (width, height) => {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  };
   for (const width of [320, 375, 390, 640, 768, 1024, 1280, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
+    await resize(width, 900);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     if (width >= 640) {
       const aligned = await page.evaluate(() => document.querySelector("#dist-territory").offsetTop === document.querySelector("#dist-cityState").offsetTop);
@@ -84,7 +89,7 @@ try {
     }
   }
   console.log("PASS  Homepage entry, refresh, footer, six required fields and eight viewport widths");
-  await page.setViewportSize({ width: 390, height: 844 });
+  await resize(390, 844);
   const openMenu = page.getByRole("button", { name: "Open menu" });
   await openMenu.click();
   await page.locator("#mobile-nav a[href='/distributors'][aria-current=page]").waitFor();
@@ -110,9 +115,9 @@ try {
   await upload.setInputFiles({ ...sample, name: "x".repeat(120) + ".pdf", buffer: Buffer.alloc(4000001) });
   await page.getByText("Choose a file of 4 MB or less.").waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
-  await page.setViewportSize({ width: 320, height: 844 });
+  await resize(320, 844);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, "Long filename overflows at 320px");
-  await page.setViewportSize({ width: 390, height: 844 });
+  await resize(390, 844);
   await page.getByRole("button", { name: "Remove" }).click();
   assert.equal(await upload.evaluate(el => el.files.length), 0);
   console.log("PASS  Mobile navigation, keyboard focus, jump link, validation and file removal");
