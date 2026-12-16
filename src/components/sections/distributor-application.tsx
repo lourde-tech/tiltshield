@@ -83,7 +83,7 @@ export function DistributorApplication() {
       }
       if (res.status === 413) invalid({ certificate: "Choose a file of 4 MB or less." });
       else if (res.status === 422 && result?.errors && Object.keys(result.errors).length) invalid(result.errors);
-      else if (res.status === 429) setProblem("Too many attempts. Please wait a few minutes and try again.");
+      else if (res.status === 429) setProblem("Too many attempts. Please try again later.");
       else setProblem("We couldn’t confirm your application. Please try again.");
       setStatus("idle");
     } catch {
