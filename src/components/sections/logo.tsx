@@ -1,10 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/**
- * TiltShield brand lockup — official logo asset at /public/tiltshield-logo.png
- * (shield + biohazard trefoil + italic wordmark). Rendered as supplied; do not
- * recolor, crop, or restyle with CSS.
- */
+/** The stacked mark is left-aligned within the existing 826 by 292 logo area. */
 export function Logo({ className }: { className?: string }) {
   return (
     <a
@@ -13,7 +9,7 @@ export function Logo({ className }: { className?: string }) {
       aria-label="TiltShield home"
     >
       <img
-        src="/tiltshield-logo-transparent.png"
+        src="/tiltshield-stacked-dark.svg"
         alt="TiltShield"
         width={826}
         height={292}
