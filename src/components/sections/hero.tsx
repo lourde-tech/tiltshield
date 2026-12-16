@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRightSmall } from "@/components/ui/tiltshield-icons";
 import { TiltShieldHeroVideo } from "@/components/media/tiltshield-hero-video";
+import { sectionHref } from "@/share-routes";
 
 const ease = [0.32, 0.72, 0, 1] as const;
 
@@ -63,14 +64,14 @@ export function Hero() {
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
           >
             <a
-              href="#contact"
+              href={sectionHref("contact")}
               className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-semibold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90"
             >
               Request Pricing
               <ArrowRightSmall className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
             <a
-              href="#how-it-works"
+              href={sectionHref("how-it-works")}
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 text-[15px] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.16]"
             >
               See How It Works

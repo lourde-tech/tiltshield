@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/motion";
 import { ArrowRightSmall, ScheduleIcon } from "@/components/ui/tiltshield-icons";
+import { sectionHref } from "@/share-routes";
 
 export function FinalCta() {
   return (
@@ -17,7 +18,7 @@ export function FinalCta() {
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <a href="#contact">
+              <a href={sectionHref("contact")}>
                 Request Pricing
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5">
                   <ArrowRightSmall className="h-4 w-4" />
@@ -25,7 +26,7 @@ export function FinalCta() {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="#contact">
+              <a href={sectionHref("contact")}>
                 <ScheduleIcon className="h-5 w-5 text-cyan" />
                 Schedule a Demo
               </a>

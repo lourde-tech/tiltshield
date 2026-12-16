@@ -4,18 +4,20 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/sections/logo";
 import { cn } from "@/lib/utils";
+import { useCurrentSharePath } from "@/share-navigation";
+import { sectionHref } from "@/share-routes";
 
 const NAV = [
-  { label: "Product", href: "/#product" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Industries", href: "/#industries" },
+  { label: "Product", href: sectionHref("product") },
+  { label: "How It Works", href: sectionHref("how-it-works") },
+  { label: "Benefits", href: sectionHref("benefits") },
+  { label: "Industries", href: sectionHref("industries") },
   { label: "Distributors", href: "/distributors" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: sectionHref("contact") },
 ];
 
 export function Header() {
-  const currentPath = window.location.pathname.replace(/\/+$/, "");
+  const currentPath = useCurrentSharePath();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -76,7 +78,7 @@ export function Header() {
 
           <div className="hidden lg:block">
             <Button asChild>
-              <a href="/#contact">Request Pricing</a>
+              <a href={sectionHref("contact")}>Request Pricing</a>
             </Button>
           </div>
 
@@ -123,7 +125,7 @@ export function Header() {
                   </motion.a>
                 ))}
                 <Button asChild size="lg" className="mt-3 w-full">
-                  <a href="/#contact" onClick={() => setOpen(false)}>Request Pricing</a>
+                  <a href={sectionHref("contact")} onClick={() => setOpen(false)}>Request Pricing</a>
                 </Button>
               </div>
             </motion.nav>

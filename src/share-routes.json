@@ -1,0 +1,88 @@
+[
+  {
+    "path": "/",
+    "html": "index.html",
+    "title": "TiltShield | The Future of Waste Handling",
+    "description": "Explore reusable stretch-fit covers for commercial tilt trucks, from available sizes and colors to installation and pricing.",
+    "image": "/tiltshield-stacked-og.png",
+    "imageAlt": "White and cyan stacked TiltShield wordmark with a blue arc on a dark navy background.",
+    "indexable": true
+  },
+  {
+    "path": "/product",
+    "html": "product.html",
+    "sectionId": "product",
+    "title": "TiltShield Product | Reusable Tilt Truck Covers",
+    "description": "Compare four cover colors and two sizes to find a reusable TiltShield cover for your facility’s tilt trucks.",
+    "image": "/og/tiltshield-product-v1.jpg",
+    "imageAlt": "A fitted blue TiltShield cover stretches over the rim of a blue commercial tilt truck.",
+    "indexable": false
+  },
+  {
+    "path": "/how-it-works",
+    "html": "how-it-works.html",
+    "sectionId": "how-it-works",
+    "title": "How It Works | TiltShield",
+    "description": "See how to position TiltShield over a load, stretch the flexible edge around the container and secure it under the rim.",
+    "image": "/og/tiltshield-how-it-works-v1.jpg",
+    "imageAlt": "Hands stretch the elastic edge of a black TiltShield cover over a tilt truck rim.",
+    "indexable": false
+  },
+  {
+    "path": "/benefits",
+    "html": "benefits.html",
+    "sectionId": "benefits",
+    "title": "Benefits of Covered Loads | TiltShield",
+    "description": "Compare open and covered loads and see how TiltShield can help crews contain loose materials during transport.",
+    "image": "/og/tiltshield-benefits-v1.jpg",
+    "imageAlt": "An open truck carrying clean packing materials beside the same style of truck with a black fitted cover.",
+    "indexable": false
+  },
+  {
+    "path": "/industries",
+    "html": "industries.html",
+    "sectionId": "industries",
+    "title": "Industries We Serve | TiltShield",
+    "description": "Explore uses for covered tilt trucks in healthcare facilities, airports, schools and other commercial settings.",
+    "image": "/og/tiltshield-industries-v1.jpg",
+    "imageAlt": "A gray covered tilt truck in a bright institutional service corridor.",
+    "indexable": false
+  },
+  {
+    "path": "/distributors",
+    "html": "distributors.html",
+    "title": "Distributors | TiltShield",
+    "description": "Review TiltShield distributor terms, check opening order requirements and submit a distributor application with a resale certificate.",
+    "image": "/og/tiltshield-distributors-v1.jpg",
+    "imageAlt": "Covered tilt trucks in a distribution aisle lined with pallet racks and unmarked cartons.",
+    "indexable": true
+  },
+  {
+    "path": "/contact",
+    "html": "contact.html",
+    "sectionId": "contact",
+    "title": "Contact TiltShield | Request Pricing",
+    "description": "Request pricing for your facility or contact TiltShield about cover sizes and quantities for your fleet.",
+    "image": "/og/tiltshield-contact-v1.jpg",
+    "imageAlt": "A hand taking notes beside a sample of blue stretch-fit fabric.",
+    "indexable": false
+  },
+  {
+    "path": "/privacy-policy",
+    "html": "privacy-policy.html",
+    "title": "Privacy Policy | TiltShield",
+    "description": "Learn how TiltShield collects, uses, protects, and handles information submitted through its website, contact forms, and business inquiry channels.",
+    "image": "/og/tiltshield-privacy-v1.jpg",
+    "imageAlt": "A closed navy document envelope fastened with a figure-eight string.",
+    "indexable": true
+  },
+  {
+    "path": "/terms-of-use",
+    "html": "terms-of-use.html",
+    "title": "Terms of Use | TiltShield",
+    "description": "Review the terms and conditions that govern use of the TiltShield website, including website access, product information, quote requests, intellectual property, disclaimers, and limitations of liability.",
+    "image": "/og/tiltshield-terms-v1.jpg",
+    "imageAlt": "A black and silver pen rests on the open pages of a document.",
+    "indexable": true
+  }
+]

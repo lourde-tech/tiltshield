@@ -58,7 +58,7 @@ try {
   assert.equal(await page.title(), "Distributors | TiltShield");
   assert.equal(await page.locator("main h1").count(), 1);
   assert.equal(await page.locator("footer nav a[href='/distributors']").count(), 1);
-  assert.equal(await page.locator("header a[href='/#contact']").count(), 2);
+  assert.equal(await page.locator("header a[href='/contact']").count(), 2);
   assert.equal(await page.locator("main [required]").count(), 6);
   assert.equal(await page.getByRole("checkbox").count(), 8);
   await page.evaluate(() => document.fonts.ready);
@@ -82,7 +82,7 @@ try {
       const fits = await page.evaluate(() => {
         const nav = document.querySelector("header nav").getBoundingClientRect();
         const logo = document.querySelector("header img").getBoundingClientRect();
-        const button = document.querySelector("header div > a[href='/#contact']:last-child").getBoundingClientRect();
+        const button = document.querySelector("header div > a[href='/contact']:last-child").getBoundingClientRect();
         return nav.left > logo.right && button.left > nav.right;
       });
       assert.ok(fits);
@@ -150,8 +150,8 @@ try {
   assert.deepEqual(Buffer.from(emails[1].payload.attachments[0].content, "base64"), sample.buffer);
   await page.goto(path + "/");
   await page.locator("#distributor-form").waitFor();
-  await page.locator("footer nav a[href='/#contact']").click();
-  await page.waitForURL(origin + "/#contact");
+  await page.locator("footer nav a[href='/contact']").click();
+  await page.waitForURL(origin + "/contact");
   await page.locator("#contact form").waitFor();
   await page.goto(origin + "/privacy-policy");
   await page.locator("footer nav a[href='/distributors']").click();
