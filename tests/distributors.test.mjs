@@ -1,4 +1,4 @@
-import test, { after, beforeEach } from "node:test";
+import test, { after, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
@@ -21,8 +21,12 @@ const endpoint = "https://www.tiltshieldusa.com/api/distributors";
 const origin = new URL(endpoint).origin;
 const original = globalThis.fetch;
 let calls, provider;
-after(() => { globalThis.fetch = original; });
+// The endpoint's abuse limits run on Date.now(); each test starts a day later, with fresh windows.
+mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-16T12:00:00Z") });
+const DAY = 24 * 60 * 60 * 1000;
+after(() => { globalThis.fetch = original; mock.timers.reset(); });
 beforeEach(() => {
+  mock.timers.tick(DAY + 1);
   calls = [];
   provider = () => Response.json({ id: "test-only" });
   globalThis.fetch = async (url, init) => {
@@ -42,8 +46,10 @@ function base() {
   form.set("certificate", new File([pdf], "sample.pdf", { type: "application/pdf" }));
   return form;
 }
-function send(form, source = origin) {
-  return api.fetch(new Request(endpoint, { method: "POST", body: form, headers: { origin: source } }));
+// Each request comes from its own address unless a test names one, as Vercel's x-real-ip would show.
+const addresses = (function* () { for (let i = 1; ; i++) yield "198.51.100." + (i % 250); })();
+function send(form, source = origin, ip = addresses.next().value) {
+  return api.fetch(new Request(endpoint, { method: "POST", body: form, headers: { origin: source, "x-real-ip": ip } }));
 }
 test("Only the six specified fields are required", async () => {
   const valid = await send(base());
@@ -142,6 +148,50 @@ test("No fake success on missing configuration, rejection, ambiguous acceptance 
   delete process.env.RESEND_API_KEY;
   assert.equal((await send(base())).status, 503);
 });
+test("One address gets 10 requests per 10 minutes and 3 emails per day", async () => {
+  for (let i = 0; i < 10; i++) assert.equal((await send("{}", origin, "203.0.113.7")).status, 415);
+  const blocked = await send(base(), origin, "203.0.113.7");
+  assert.equal(blocked.status, 429);
+  assert.deepEqual(await blocked.json(), { ok: false });
+  assert.equal(calls.length, 0, "A blocked request is not read or sent");
+  assert.equal((await send(base(), origin, "203.0.113.8")).status, 200, "Other addresses are unaffected");
+  mock.timers.tick(10 * 60 * 1000);
+  for (let i = 0; i < 3; i++) assert.equal((await send(base(), origin, "203.0.113.7")).status, 200);
+  assert.equal((await send(base(), origin, "203.0.113.7")).status, 429);
+  assert.equal(calls.length, 4);
+  mock.timers.tick(DAY);
+  assert.equal((await send(base(), origin, "203.0.113.7")).status, 200, "The daily window resets");
+});
+test("Failed sends count, and invalid applications do not use up the email allowance", async () => {
+  provider = () => { throw Error("offline"); };
+  for (let i = 0; i < 3; i++) assert.equal((await send(base(), origin, "203.0.113.9")).status, 502);
+  provider = () => Response.json({ id: "test-only" });
+  assert.equal((await send(base(), origin, "203.0.113.9")).status, 429);
+  const form = base(); form.set("phone", "abc");
+  for (let i = 0; i < 5; i++) assert.equal((await send(form, origin, "203.0.113.10")).status, 422);
+  assert.equal((await send(base(), origin, "203.0.113.10")).status, 200);
+});
+test("One running instance sends at most 10 emails an hour", async () => {
+  for (let i = 0; i < 10; i++) assert.equal((await send(base())).status, 200);
+  assert.equal((await send(base())).status, 429);
+  assert.equal(calls.length, 10);
+  mock.timers.tick(60 * 60 * 1000);
+  assert.equal((await send(base())).status, 200);
+});
+test("Addresses are counted by IPv4 address and IPv6 /64 block", async () => {
+  for (const ip of ["2001:db8:1:2::1", "2001:0db8:0001:0002:ffff::9", "2001:db8:1:2:aaaa:bbbb:cccc:dddd"])
+    assert.equal((await send(base(), origin, ip)).status, 200, ip);
+  assert.equal((await send(base(), origin, "2001:db8:1:2::abcd")).status, 429, "Same /64 block");
+  assert.equal((await send(base(), origin, "2001:db8:1:3::1")).status, 200, "Next /64 block");
+  for (let i = 0; i < 3; i++) assert.equal((await send(base(), origin, "::ffff:192.0.2.1")).status, 200);
+  assert.equal((await send(base(), origin, "192.0.2.1")).status, 429, "IPv4 written as IPv6 is the same address");
+  assert.equal((await send(base(), origin, "::ffff:192.0.2.2")).status, 200);
+  mock.timers.tick(60 * 60 * 1000); // Past this instance's hourly email cap.
+  const forwarded = () => api.fetch(new Request(endpoint, { method: "POST", body: base(),
+    headers: { origin, "x-forwarded-for": "192.0.2.50, 10.0.0.1" } }));
+  for (let i = 0; i < 3; i++) assert.equal((await forwarded()).status, 200);
+  assert.equal((await forwarded()).status, 429, "Falls back to the first x-forwarded-for address");
+});
 test("Build creates page-specific share metadata without changing home", () => {
   const home = readFileSync("dist/index.html", "utf8");
   const page = readFileSync("dist/distributors.html", "utf8");
@@ -161,4 +211,6 @@ test("Host routing serves share metadata with or without a trailing slash and ke
   const pattern = new RegExp("^" + fallback.source + "$");
   for (const path of ["/", "/privacy-policy", "/terms-of-use", "/distributors"]) assert.ok(pattern.test(path), path);
   assert.ok(!pattern.test("/api/distributors"));
+  const { functions } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  assert.equal(functions["api/distributors.ts"].maxDuration, 30, "A slow request cannot hold the function for long");
 });
