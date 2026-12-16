@@ -12,6 +12,7 @@ const NAV = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Benefits", href: "/#benefits" },
   { label: "Industries", href: "/#industries" },
+  { label: "Distributors", href: "/distributors" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -21,9 +22,10 @@ const CONTACT = [
   { label: "www.tiltshieldusa.com", href: "https://www.tiltshieldusa.com", Icon: FacilityWebIcon },
 ];
 
-const linkClass = "footer-text text-coolGray/80 transition-colors hover:text-cyan";
+const linkClass = "footer-text text-coolGray/80 transition-colors hover:text-cyan aria-[current=page]:text-cyan";
 
 export function Footer() {
+  const currentPath = window.location.pathname.replace(/\/+$/, "");
   return (
     <footer className="border-t border-graphite bg-ink">
       <div className="container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
@@ -40,7 +42,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3">
             {NAV.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className={linkClass}>
+                <a href={item.href} aria-current={item.href === currentPath ? "page" : undefined} className={linkClass}>
                   {item.label}
                 </a>
               </li>

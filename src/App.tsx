@@ -10,12 +10,20 @@ import { Industries } from "@/components/sections/industries";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/sections/footer";
+import { DistributorsPage } from "@/pages/distributors";
 import { PrivacyPolicyPage } from "@/pages/privacy-policy";
 import { TermsOfUsePage } from "@/pages/terms-of-use";
 import { TawkChat } from "@/components/tawk-chat";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/distributors")
+    return (
+      <>
+        <TawkChat />
+        <DistributorsPage />
+      </>
+    );
   if (path === "/privacy-policy")
     return (
       <>

@@ -10,10 +10,12 @@ const NAV = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Benefits", href: "/#benefits" },
   { label: "Industries", href: "/#industries" },
+  { label: "Distributors", href: "/distributors" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export function Header() {
+  const currentPath = window.location.pathname.replace(/\/+$/, "");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -64,7 +66,8 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-coolGray/80 transition-colors hover:text-cyan"
+                aria-current={item.href === currentPath ? "page" : undefined}
+                className="text-sm font-medium text-coolGray/80 transition-colors hover:text-cyan aria-[current=page]:text-cyan"
               >
                 {item.label}
               </a>
@@ -100,7 +103,7 @@ export function Header() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
               className={cn(
-                "border-b border-graphite bg-navy/95 backdrop-blur-2xl lg:hidden",
+                "max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-b border-graphite bg-navy/95 backdrop-blur-2xl lg:hidden",
                 scrolled && "rounded-b-3xl border-b-0 bg-transparent backdrop-blur-none"
               )}
             >
@@ -109,11 +112,12 @@ export function Header() {
                   <motion.a
                     key={item.href}
                     href={item.href}
+                    aria-current={item.href === currentPath ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 * i, duration: 0.3 }}
-                    className="rounded-lg px-3 py-3 text-base font-medium text-coolGray hover:bg-white/[0.05] hover:text-cyan"
+                    className="rounded-lg px-3 py-3 text-base font-medium text-coolGray hover:bg-white/[0.05] hover:text-cyan aria-[current=page]:text-cyan"
                   >
                     {item.label}
                   </motion.a>
