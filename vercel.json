@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/distributors", "destination": "/distributors.html" },
+    { "source": "/distributors/", "destination": "/distributors.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
