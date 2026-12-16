@@ -32,7 +32,7 @@ export function DistributorsPage() {
             </a>
             <div className="mt-4 space-y-4 leading-7 text-coolGray/85 lg:mt-6">
               <p>TiltShield is a reusable stretch-fit cover for commercial tilt trucks. It is in use in hospitals and facilities across the US, keeping heaped loads covered and contained and helping facilities stay compliant with waste handling and infection control standards.</p>
-              <p>We are setting up regional distributors in janitorial and sanitation supply, foodservice packaging and restaurant equipment, and healthcare supply. If your customers run tilt trucks, TiltShield belongs in your catalog.</p>
+              <p>TiltShield is available to qualified distributors across the janitorial and sanitation, foodservice packaging, restaurant equipment, and healthcare supply industries. If your customers operate commercial tilt trucks, TiltShield belongs in your catalog.</p>
             </div>
             <section aria-labelledby="terms" className="mt-8 border-t border-graphite pt-7">
               <h2 id="terms" className="font-display text-2xl font-semibold tracking-tight text-white">Distributor terms</h2>
