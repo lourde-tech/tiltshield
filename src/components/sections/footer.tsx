@@ -6,14 +6,16 @@ import {
   FacilityPhoneIcon,
   FacilityWebIcon,
 } from "@/components/ui/tiltshield-icons";
+import { useCurrentSharePath } from "@/share-navigation";
+import { sectionHref } from "@/share-routes";
 
 const NAV = [
-  { label: "Product", href: "/#product" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Industries", href: "/#industries" },
+  { label: "Product", href: sectionHref("product") },
+  { label: "How It Works", href: sectionHref("how-it-works") },
+  { label: "Benefits", href: sectionHref("benefits") },
+  { label: "Industries", href: sectionHref("industries") },
   { label: "Distributors", href: "/distributors" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: sectionHref("contact") },
 ];
 
 const CONTACT = [
@@ -25,7 +27,7 @@ const CONTACT = [
 const linkClass = "footer-text text-coolGray/80 transition-colors hover:text-cyan aria-[current=page]:text-cyan";
 
 export function Footer() {
-  const currentPath = window.location.pathname.replace(/\/+$/, "");
+  const currentPath = useCurrentSharePath();
   return (
     <footer className="border-t border-graphite bg-ink">
       <div className="container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
@@ -70,7 +72,7 @@ export function Footer() {
             Get pricing for your facility in one business day.
           </p>
           <Button asChild size="lg" className="mt-5">
-            <a href="/#contact">
+            <a href={sectionHref("contact")}>
               Request Pricing <ArrowRightSmall className="h-4 w-4" />
             </a>
           </Button>

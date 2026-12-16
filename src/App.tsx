@@ -14,8 +14,10 @@ import { DistributorsPage } from "@/pages/distributors";
 import { PrivacyPolicyPage } from "@/pages/privacy-policy";
 import { TermsOfUsePage } from "@/pages/terms-of-use";
 import { TawkChat } from "@/components/tawk-chat";
+import { useSectionNavigation } from "@/share-navigation";
 
 export default function App() {
+  useSectionNavigation();
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   if (path === "/distributors")
     return (

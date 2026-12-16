@@ -196,14 +196,15 @@ test("Build creates page-specific share metadata without changing home", () => {
   const home = readFileSync("dist/index.html", "utf8");
   const page = readFileSync("dist/distributors.html", "utf8");
   assert.ok(!home.includes("Distributors | TiltShield"));
-  assert.ok(page.includes('<meta property="og:title" content="Distributors | TiltShield"'));
-  assert.ok(page.includes('rel="canonical" href="https://www.tiltshieldusa.com/distributors"'));
-  assert.ok(page.includes("1,000 covers"));
+  assert.ok(home.includes('<meta property="og:image" content="https://www.tiltshieldusa.com/tiltshield-stacked-og.png" />'));
+  assert.ok(page.includes('<meta property="og:title" content="Distributors | TiltShield" />'));
+  assert.ok(page.includes('<link rel="canonical" href="https://www.tiltshieldusa.com/distributors" />'));
+  assert.ok(page.includes('<meta property="og:image" content="https://www.tiltshieldusa.com/og/tiltshield-distributors-v1.jpg" />'));
 });
 test("Host routing serves share metadata with or without a trailing slash and keeps the API out of the SPA fallback", () => {
   const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8"));
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-  assert.match(pkg.scripts.build, /node scripts\/distributor-meta\.mjs/);
+  assert.match(pkg.scripts.build, /node scripts\/build-share\.mjs && node scripts\/verify-share\.mjs$/);
   for (const source of ["/distributors", "/distributors/"])
     assert.ok(rewrites.some(r => r.source === source && r.destination === "/distributors.html"), source);
   const fallback = rewrites.find(r => r.destination === "/index.html");

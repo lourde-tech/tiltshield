@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/distributor-meta.mjs",
+    "build": "tsc -b && vite build && node scripts/build-share.mjs && node scripts/verify-share.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "verify:share": "node scripts/verify-share.mjs",
+    "preview": "vite preview",
+    "preview:share": "node scripts/serve-share.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.2.8",

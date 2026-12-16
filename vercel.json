@@ -3,8 +3,22 @@
     "api/distributors.ts": { "maxDuration": 30 }
   },
   "rewrites": [
+    { "source": "/product", "destination": "/product.html" },
+    { "source": "/product/", "destination": "/product.html" },
+    { "source": "/how-it-works", "destination": "/how-it-works.html" },
+    { "source": "/how-it-works/", "destination": "/how-it-works.html" },
+    { "source": "/benefits", "destination": "/benefits.html" },
+    { "source": "/benefits/", "destination": "/benefits.html" },
+    { "source": "/industries", "destination": "/industries.html" },
+    { "source": "/industries/", "destination": "/industries.html" },
     { "source": "/distributors", "destination": "/distributors.html" },
     { "source": "/distributors/", "destination": "/distributors.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/contact/", "destination": "/contact.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/privacy-policy/", "destination": "/privacy-policy.html" },
+    { "source": "/terms-of-use", "destination": "/terms-of-use.html" },
+    { "source": "/terms-of-use/", "destination": "/terms-of-use.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

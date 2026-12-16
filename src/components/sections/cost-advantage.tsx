@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/motion";
+import { sectionHref } from "@/share-routes";
 
 const ease = [0.32, 0.72, 0, 1] as const;
 
@@ -111,7 +112,7 @@ export function CostAdvantage() {
             $5 per unit with a case of 12. Volume pricing available for fleets.
           </p>
           <Button asChild size="lg" className="mt-8">
-            <a href="#contact">Request Volume Pricing</a>
+            <a href={sectionHref("contact")}>Request Volume Pricing</a>
           </Button>
         </FadeUp>
 
